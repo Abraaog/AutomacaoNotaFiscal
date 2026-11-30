@@ -3,6 +3,12 @@
 .idea/shelf/
 out/
 
+### Maven ###
+target/
+
+### Dados gerados ao rodar (apague para voltar ao estado inicial) ###
+dados/
+
 ### VS Code ###
 .vscode/
 

@@ -8,7 +8,7 @@ public class Cliente extends Pessoa {
 
     public Cliente(String nome, String documento, String endereco, String email) {
         super(nome);
-        String digitos = somenteDigitos(documento);
+        String digitos = normalizarDocumento(documento);
         if (!documentoValido(digitos)) {
             throw new IllegalArgumentException("CPF ou CNPJ inválido: " + documento);
         }
@@ -46,7 +46,8 @@ public class Cliente extends Pessoa {
         return documento.length() == 14;
     }
 
-    private static String somenteDigitos(String texto) {
+    /** Deixa só os dígitos do CPF ou CNPJ. */
+    public static String normalizarDocumento(String texto) {
         if (texto == null) {
             return "";
         }

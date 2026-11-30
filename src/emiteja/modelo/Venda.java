@@ -1,31 +1,52 @@
 package emiteja.modelo;
 
-public class Venda {
+import java.time.LocalDateTime;
 
-    public static final String CONFIRMADA = "Confirmada";
-    public static final String CANCELADA = "Cancelada";
+public class Venda {
 
     private final String codigo;
     private final Moto moto;
     private final Cliente cliente;
     private final Usuario vendedor;
-    private final String formaPagamento;
-    private final double valor;
-    private String situacao;
+    private final FormaPagamento formaPagamento;
+    private final Dinheiro valor;
+    private final LocalDateTime data;
+    private SituacaoVenda situacao;
 
-    public Venda(String codigo, Moto moto, Cliente cliente, Usuario vendedor, String formaPagamento) {
+    /** Confirma uma venda nova: reserva a moto (RN03) e guarda o preço do momento. */
+    public Venda(String codigo, Moto moto, Cliente cliente, Usuario vendedor, FormaPagamento formaPagamento,
+                 LocalDateTime data) {
+        this(codigo, moto, cliente, vendedor, formaPagamento, moto == null ? null : moto.getPreco(), data,
+                SituacaoVenda.CONFIRMADA);
+        moto.reservar();
+    }
+
+    private Venda(String codigo, Moto moto, Cliente cliente, Usuario vendedor, FormaPagamento formaPagamento,
+                  Dinheiro valor, LocalDateTime data, SituacaoVenda situacao) {
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException("A venda precisa de um código");
+        }
         if (moto == null || cliente == null || vendedor == null) {
             throw new IllegalArgumentException("A venda precisa de moto, cliente e vendedor");
+        }
+        if (formaPagamento == null || valor == null || data == null || situacao == null) {
+            throw new IllegalArgumentException("A venda precisa de forma de pagamento, valor, data e situação");
         }
         this.codigo = codigo;
         this.moto = moto;
         this.cliente = cliente;
         this.vendedor = vendedor;
         this.formaPagamento = formaPagamento;
-        this.valor = moto.getPreco();
-        this.situacao = CONFIRMADA;
+        this.valor = valor;
+        this.data = data;
+        this.situacao = situacao;
+    }
 
-        moto.reservar();
+    /** Reconstrói uma venda lida do armazenamento, sem reservar a moto de novo. */
+    public static Venda restaurar(String codigo, Moto moto, Cliente cliente, Usuario vendedor,
+                                  FormaPagamento formaPagamento, Dinheiro valor, LocalDateTime data,
+                                  SituacaoVenda situacao) {
+        return new Venda(codigo, moto, cliente, vendedor, formaPagamento, valor, data, situacao);
     }
 
     public String getCodigo() {
@@ -44,30 +65,32 @@ public class Venda {
         return vendedor;
     }
 
-    public String getFormaPagamento() {
+    public FormaPagamento getFormaPagamento() {
         return formaPagamento;
     }
 
-    public double getValor() {
+    public Dinheiro getValor() {
         return valor;
     }
 
-    public String getSituacao() {
+    public LocalDateTime getData() {
+        return data;
+    }
+
+    public SituacaoVenda getSituacao() {
         return situacao;
     }
 
     public boolean estaCancelada() {
-        return situacao.equals(CANCELADA);
+        return situacao == SituacaoVenda.CANCELADA;
     }
 
-    public void cancelar(Usuario responsavel) {
-        if (!responsavel.podeCancelar()) {
-            throw new IllegalStateException("Só a gerência pode cancelar uma venda");
-        }
+    /** RN09: cancelar a venda devolve a moto ao estoque. */
+    public void cancelar() {
         if (estaCancelada()) {
             throw new IllegalStateException("A venda " + codigo + " já está cancelada");
         }
-        situacao = CANCELADA;
+        situacao = SituacaoVenda.CANCELADA;
         moto.liberar();
     }
 
@@ -77,6 +100,6 @@ public class Venda {
                 + "\n  Moto: " + moto
                 + "\n  Cliente: " + cliente
                 + "\n  Vendedor: " + vendedor
-                + "\n  Pagamento: " + formaPagamento + String.format(" - R$ %.2f", valor);
+                + "\n  Pagamento: " + formaPagamento + " - " + valor;
     }
 }

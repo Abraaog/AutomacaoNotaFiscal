@@ -3,14 +3,17 @@ package emiteja.modelo;
 public class Usuario extends Pessoa {
 
     private final String login;
-    private final String perfil;
+    private final Perfil perfil;
 
-    public Usuario(String nome, String login, String perfil) {
+    public Usuario(String nome, String login, Perfil perfil) {
         super(nome);
         if (login == null || login.isBlank()) {
             throw new IllegalArgumentException("Informe o login do usuário");
         }
-        this.login = login;
+        if (perfil == null) {
+            throw new IllegalArgumentException("Informe o perfil do usuário");
+        }
+        this.login = login.trim();
         this.perfil = perfil;
     }
 
@@ -23,11 +26,11 @@ public class Usuario extends Pessoa {
         return login;
     }
 
-    public String getPerfil() {
+    public Perfil getPerfil() {
         return perfil;
     }
 
-    public boolean podeCancelar() {
-        return perfil.equals("Gerente");
+    public boolean pode(Permissao permissao) {
+        return perfil.pode(permissao);
     }
 }

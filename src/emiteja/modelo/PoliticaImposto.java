@@ -1,5 +1,11 @@
 package emiteja.modelo;
 
+import java.math.BigDecimal;
+
+/**
+ * Strategy: cada política sabe a sua alíquota.
+ * Template Method: calcular() é fixo e chama aliquota(), que cada subclasse define.
+ */
 public abstract class PoliticaImposto {
 
     private final String nome;
@@ -15,13 +21,13 @@ public abstract class PoliticaImposto {
         return nome;
     }
 
-    public abstract double aliquota(Moto moto);
+    public abstract BigDecimal aliquota(Moto moto, Dinheiro valorVenda);
 
-    public double calcular(Moto moto, double valor) {
-        if (valor < 0) {
-            throw new IllegalArgumentException("O valor da venda não pode ser negativo");
+    public final Dinheiro calcular(Moto moto, Dinheiro valorVenda) {
+        if (moto == null || valorVenda == null) {
+            throw new IllegalArgumentException("Informe a moto e o valor da venda");
         }
-        return Math.round(valor * aliquota(moto) * 100) / 100.0;
+        return valorVenda.multiplicar(aliquota(moto, valorVenda));
     }
 
     @Override

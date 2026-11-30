@@ -3,30 +3,35 @@ package emiteja.app;
 import emiteja.factory.CriadorNotificadorCliente;
 import emiteja.factory.CriadorObservador;
 import emiteja.factory.CriadorPainel;
-import emiteja.modelo.Moto;
-import emiteja.modelo.Usuario;
+import emiteja.integracao.AutorizadorSimulado;
+import emiteja.persistencia.BancoArquivo;
+import emiteja.servico.ConfiguracaoSimulador;
 import emiteja.servico.Loja;
+import emiteja.singleton.PainelDocumentos;
 
-import java.util.List;
+import java.nio.file.Path;
+import java.time.Clock;
 
+/** Só monta e liga os componentes; as regras ficam no modelo e no serviço. */
 public class Main {
 
-    public static void main(String[] args) {
-        Loja loja = new Loja();
-        loja.cadastrarMoto(new Moto("9C2KC1670NR000123", "Honda", "CG 160 Fan", 160, 2026, "Vermelha", 15990.00));
-        loja.cadastrarMoto(new Moto("9C6RG3150P0004567", "Yamaha", "Fazer 250", 250, 2026, "Azul", 22990.00));
-        loja.cadastrarMoto(new Moto("9C2PC4000R0007890", "Honda", "CB 500F", 471, 2026, "Preta", 42990.00));
+    public static final Path ARQUIVO_DADOS = Path.of("dados", "emiteja.json");
 
-        List<Usuario> usuarios = List.of(
-                new Usuario("Sandra Melo", "sandra", "Gerente"),
-                new Usuario("Marcos Lima", "marcos", "Vendedor"),
-                new Usuario("Fábio Costa", "fabio", "Contador"));
+    public static void main(String[] args) {
+        BancoArquivo banco = new BancoArquivo(ARQUIVO_DADOS);
+        AutorizadorSimulado autorizador = new AutorizadorSimulado();
+        Loja loja = new Loja(banco, banco, banco, banco, autorizador, Clock.systemDefaultZone());
+        DadosDemonstracao.popularSeVazio(loja);
 
         CriadorObservador[] criadores = {new CriadorNotificadorCliente(), new CriadorPainel()};
         for (CriadorObservador criador : criadores) {
             criador.cadastrarNaLoja(loja);
         }
 
-        new TelaVenda(loja, usuarios).abrir();
+        PainelDocumentos painel = PainelDocumentos.getInstancia();
+        loja.listarDocumentos().forEach(painel::documentoAtualizado);
+
+        new TelaVenda(loja, new ConfiguracaoSimulador(autorizador), DadosDemonstracao.usuarios(),
+                banco.getArquivo()).abrir();
     }
 }
