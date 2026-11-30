@@ -104,6 +104,7 @@ teste/emiteja/     JUnit 5: modelo/, servico/, persistencia/, padroes/ e apoio/A
 - [Relatório de validação: testes, defeitos intencionais e melhoria](docs/relatorio-de-validacao.md)
 - [Declaração e registro de uso de IA](docs/uso-de-ia.md)
 - [Roteiro da apresentação final](docs/roteiro-da-apresentacao.md)
+- [Slides da apresentação final](docs/apresentacao-final.html) (abrir no navegador; setas ou rolagem para navegar)
 
 **Documentação anterior (origem dos requisitos)**
 

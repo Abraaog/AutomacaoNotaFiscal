@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EmiteJá · Apresentação Final · Grupo 04</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f7a4d'/%3E%3Cpath d='M19 12h19l9 9v31a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2z' fill='%23fff'/%3E%3Cpath d='M24.5 42.5l5 5 10-11' fill='none' stroke='%231f7a4d' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Sistema da skill construtor-apresentacoes com a paleta do EmiteJá ("nota fiscal verde"). */
+    :root {
+      --bg: #0e2b20;
+      --bg-soft: #123d2c;
+      --surface: rgba(255,255,255,0.045);
+      --surface-2: rgba(255,255,255,0.075);
+      --text: #f1f7f3;
+      --text-soft: #a8c3b4;
+      --text-faint: #6f8f7e;
+      --line: rgba(255,255,255,0.10);
+
+      --accent: #6fd3a0;
+      --accent-2: #1f7a4d;
+      --accent-3: #bfe3cf;
+
+      --e-autorizado: #6fd3a0;
+      --e-processando: #86b4f0;
+      --e-pendente: #f0c46a;
+      --e-rejeitado: #ff8f86;
+      --e-rascunho: #a8b8af;
+
+      --shadow-soft: 0 10px 30px rgba(0,0,0,0.28);
+      --shadow-glow: 0 0 0 1px rgba(111,211,160,0.22), 0 0 36px rgba(111,211,160,0.10);
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+
+      --fs-display: clamp(44px, min(6.4vw, 10.5vh), 92px);
+      --fs-h2: clamp(28px, min(3.4vw, 6.2vh), 48px);
+      --fs-h3: clamp(19px, 1.75vw, 25px);
+      --fs-body-lg: clamp(18px, 1.45vw, 23px);
+      --fs-body: clamp(15px, 1.15vw, 18px);
+      --fs-small: 14px;
+      --fs-mono: 13px;
+
+      --container-pad-y: 56px;
+      --container-pad-x: 72px;
+      --content-max: 1280px;
+
+      --anim-duration: 0.7s;
+      --anim-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(111,211,160,0.10), transparent 32%),
+        radial-gradient(circle at 85% 75%, rgba(31,122,77,0.22), transparent 34%),
+        linear-gradient(180deg, #10301f 0%, #0b2219 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: "IBM Plex Sans", sans-serif;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p, blockquote, ul, ol { margin: 0; }
+
+    .slide {
+      position: relative;
+      height: 100vh;
+      min-height: 100vh;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: grid;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Grade fina de formulário (DANFE) no lugar da grade do template */
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 95%);
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    .slide-inner {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      width: min(100%, calc(var(--content-max) + (var(--container-pad-x) * 2)));
+      margin: 0 auto;
+      padding: var(--container-pad-y) var(--container-pad-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(20px, 3.2vh, 34px);
+    }
+
+    .slide-counter {
+      position: absolute;
+      top: 28px;
+      right: 36px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: var(--fs-mono);
+      letter-spacing: 0.12em;
+      color: var(--text-faint);
+      z-index: 3;
+    }
+
+    .slide-brand {
+      position: absolute;
+      top: 22px;
+      left: 36px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-soft);
+      z-index: 3;
+    }
+    .slide-brand svg { width: 26px; height: 26px; }
+    .slide-brand em { font-style: normal; color: var(--accent); }
+
+    .mono { font-family: "IBM Plex Mono", monospace; }
+
+    .eyebrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .subtitle {
+      max-width: 780px;
+      font-size: var(--fs-body-lg);
+      line-height: 1.45;
+      color: var(--text-soft);
+    }
+
+    h1 {
+      font-size: var(--fs-display);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      max-width: 13ch;
+      text-wrap: balance;
+    }
+
+    h2 {
+      font-size: var(--fs-h2);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      max-width: 22ch;
+      text-wrap: balance;
+    }
+
+    h3 {
+      font-size: var(--fs-h3);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    p, li {
+      font-size: var(--fs-body);
+      line-height: 1.45;
+      color: var(--text-soft);
+      text-wrap: pretty;
+    }
+
+    .accent-text { color: var(--accent); }
+
+    .section-heading { display: flex; flex-direction: column; gap: 10px; max-width: 900px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(111,211,160,0.25);
+      background: rgba(111,211,160,0.08);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12.5px;
+      color: var(--accent-3);
+      white-space: nowrap;
+    }
+
+    /* Título */
+    .hero { display: flex; flex-direction: column; gap: 22px; max-width: 1000px; }
+    .hero-logo { display: flex; align-items: center; gap: 18px; }
+    .hero-logo svg { width: clamp(64px, 7vw, 96px); height: clamp(64px, 7vw, 96px); filter: drop-shadow(0 10px 30px rgba(31,122,77,0.45)); }
+    .hero-logo .marca { font-size: clamp(32px, 3.4vw, 46px); font-weight: 700; letter-spacing: -0.03em; }
+    .hero-logo .marca em { font-style: normal; color: var(--accent); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 10px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .hero-meta div { display: flex; flex-direction: column; gap: 4px; }
+    .hero-meta span { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--text-faint); }
+    .hero-meta b { font-weight: 500; font-size: 16px; color: var(--text); }
+
+    /* Cards */
+    .card-grid { display: grid; gap: 18px; }
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: clamp(18px, 2.4vh, 26px) 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.destaque { border-color: rgba(111,211,160,0.32); box-shadow: var(--shadow-glow); }
+    .card-label { font-family: "IBM Plex Mono", monospace; font-size: var(--fs-mono); color: var(--accent); }
+    .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+
+    .roteiro .card { min-height: 26vh; justify-content: space-between; }
+    .roteiro .card-label { font-size: clamp(34px, 3.4vw, 52px); font-weight: 500; color: var(--accent); letter-spacing: -0.03em; }
+
+    /* Problema / solução */
+    .comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .comparison-col {
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.025);
+    }
+    .comparison-col.accent { background: linear-gradient(180deg, rgba(111,211,160,0.10), rgba(111,211,160,0.03)); border-color: rgba(111,211,160,0.32); box-shadow: var(--shadow-glow); }
+    .comparison-col ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+    .comparison-col li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; color: var(--text); }
+    .comparison-col li::before { content: ""; width: 10px; height: 10px; margin-top: 0.5em; border-radius: 50%; background: var(--e-rejeitado); opacity: 0.85; }
+    .comparison-col.accent li::before { background: var(--accent); }
+    .comparison-col.muted li { color: var(--text-soft); }
+
+    /* Declaração */
+    .statement-wrap { display: flex; flex-direction: column; gap: 22px; max-width: 1100px; }
+    .statement { font-size: clamp(40px, 5.2vw, 78px); font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; color: var(--text); text-wrap: balance; }
+    .quote-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Fluxo de estados */
+    .fluxo { display: grid; grid-template-columns: 1fr 64px minmax(260px, 0.75fr); align-items: center; }
+    .cadeia { display: grid; grid-template-columns: 1fr 36px 1fr 36px 1fr; align-items: center; }
+    .no {
+      padding: 20px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255,255,255,0.10);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 150px;
+    }
+    .no p { font-size: 15px; }
+    .seta { height: 2px; background: linear-gradient(90deg, rgba(111,211,160,0.15), rgba(111,211,160,0.7)); position: relative; }
+    .seta::after { content: ""; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left: 9px solid rgba(111,211,160,0.8); border-right: none; }
+    .garfo { width: 64px; height: 300px; }
+    .saidas { display: grid; gap: 14px; }
+    .saida { padding: 14px 18px; border-radius: var(--radius-sm); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-left: 4px solid currentColor; display: grid; gap: 2px; }
+    .saida b { font-size: 18px; }
+    .saida span { font-size: 14.5px; color: var(--text-soft); }
+    .estado-dot { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+    .estado-dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+    .s-autorizado { color: var(--e-autorizado); }
+    .s-processando { color: var(--e-processando); }
+    .s-pendente { color: var(--e-pendente); }
+    .s-rejeitado { color: var(--e-rejeitado); }
+    .s-rascunho { color: var(--e-rascunho); }
+
+    /* Diagramas de classes (SVG) */
+    .uml { width: 100%; height: auto; max-height: 58vh; display: block; }
+    .uml .caixa { fill: #133a2a; stroke: rgba(255,255,255,0.16); stroke-width: 1.5; }
+    .uml .caixa.interface { fill: #123224; stroke: rgba(111,211,160,0.55); stroke-dasharray: 7 5; }
+    .uml .caixa.principal { stroke: rgba(111,211,160,0.6); stroke-width: 2; }
+    .uml .cabeca { fill: #1f7a4d; }
+    .uml .nome { fill: #ffffff; font: 600 21px "IBM Plex Sans", sans-serif; }
+    .uml .estereotipo { fill: var(--accent); font: 500 14px "IBM Plex Mono", monospace; }
+    .uml .attr { fill: #cfe1d6; font: 400 16px "IBM Plex Mono", monospace; }
+    .uml .metodo { fill: var(--accent); font: 500 16px "IBM Plex Mono", monospace; }
+    .uml .rotulo { fill: var(--text-soft); font: 500 15px "IBM Plex Sans", sans-serif; }
+    .uml .mult { fill: var(--accent-3); font: 500 14px "IBM Plex Mono", monospace; }
+    .uml .linha { stroke: rgba(191,227,207,0.75); stroke-width: 2; fill: none; }
+    .uml .linha.tracejada { stroke-dasharray: 8 6; }
+    .uml .linha.realiza { stroke: #6fd3a0; }
+    .legenda-uml { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--text-faint); }
+    .legenda-uml b { color: var(--text-soft); font-weight: 500; }
+
+    /* Arquitetura em camadas */
+    .camadas { display: grid; gap: 10px; }
+    .camada {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: clamp(12px, 1.8vh, 18px) 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255,255,255,0.09);
+      background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+      position: relative;
+    }
+    .camada.dominio { border-color: rgba(111,211,160,0.35); box-shadow: var(--shadow-glow); background: linear-gradient(90deg, rgba(111,211,160,0.12), rgba(111,211,160,0.02)); }
+    .camada h3 { font-size: clamp(18px, 1.6vw, 22px); }
+    .camada .papel { font-size: 14px; color: var(--text-soft); margin-top: 3px; }
+    .camada .pecas { display: flex; flex-wrap: wrap; gap: 8px; }
+    .peca { padding: 7px 12px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10); font-family: "IBM Plex Mono", monospace; font-size: 14px; color: var(--text); }
+    .camada + .camada::before { content: ""; position: absolute; left: 124px; top: -11px; width: 2px; height: 10px; background: rgba(111,211,160,0.6); }
+    .nota-camadas { display: flex; gap: 22px; flex-wrap: wrap; font-size: 14.5px; color: var(--text-soft); }
+    .nota-camadas b { color: var(--accent); font-weight: 600; }
+
+    /* Etapas */
+    .steps-list { list-style: none; padding: 0; display: grid; }
+    .step { display: grid; grid-template-columns: 64px 1fr auto; gap: 18px; align-items: center; padding: clamp(10px, 1.7vh, 16px) 0; border-bottom: 1px solid var(--line); }
+    .step:first-child { border-top: 1px solid var(--line); }
+    .step-num { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-size: clamp(18px, 1.7vw, 24px); font-weight: 500; }
+    .step-copy { display: flex; flex-direction: column; gap: 3px; }
+    .step-copy p { font-size: 15.5px; }
+
+    /* Estatísticas */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .stat-card {
+      padding: 26px 24px;
+      min-height: 30vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 8px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255,255,255,0.09);
+      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow-soft);
+    }
+    .stat-card.destaque { border-color: rgba(111,211,160,0.32); box-shadow: var(--shadow-glow); }
+    .stat-value { font-size: clamp(64px, 7.5vw, 120px); font-weight: 600; line-height: 0.9; letter-spacing: -0.05em; color: var(--text); }
+    .stat-card.destaque .stat-value { color: var(--accent); }
+    .stat-label { font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--accent); }
+
+    /* Justificativas */
+    .decisoes { display: grid; }
+    .decisao { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.9fr) minmax(0, 1.5fr) 150px; gap: 22px; align-items: center; padding: clamp(11px, 1.8vh, 17px) 4px; border-bottom: 1px solid var(--line); }
+    .decisao.cabecalho { padding-top: 0; padding-bottom: 8px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--text-faint); }
+    .decisao h3 { font-size: clamp(17px, 1.45vw, 21px); color: var(--text); }
+    .decisao .descartada { font-size: 15px; color: var(--text-faint); text-decoration: line-through; text-decoration-color: rgba(255,143,134,0.6); }
+    .decisao p { font-size: 15px; }
+    .decisao .tag { justify-self: end; }
+
+    /* Encerramento */
+    .closing-content { display: flex; flex-direction: column; gap: 20px; max-width: 980px; }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 16px;
+      font-weight: 600;
+      transition-property: transform, background-color, border-color;
+      transition-duration: 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #0b2219; box-shadow: var(--shadow-glow); }
+    .btn-secondary { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.16); color: var(--text); }
+    .url { font-family: "IBM Plex Mono", monospace; font-size: clamp(18px, 1.7vw, 24px); color: var(--accent-3); }
+
+    /* Animações (motor da skill) */
+    .animate {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity var(--anim-duration) var(--anim-ease), transform var(--anim-duration) var(--anim-ease);
+    }
+    .animate.in { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 90ms; }
+    .delay-2 { transition-delay: 180ms; }
+    .delay-3 { transition-delay: 270ms; }
+    .delay-4 { transition-delay: 360ms; }
+    .delay-5 { transition-delay: 450ms; }
+    .delay-6 { transition-delay: 540ms; }
+
+    .dot-nav { position: fixed; top: 50%; right: 18px; transform: translateY(-50%); display: flex; flex-direction: column; gap: 9px; z-index: 100; }
+    .dot-nav button {
+      width: 10px; height: 10px; border-radius: 999px; border: none; padding: 0;
+      background: rgba(255,255,255,0.22);
+      cursor: pointer;
+      transition-property: transform, background-color, box-shadow;
+      transition-duration: 0.2s;
+    }
+    .dot-nav button.active { background: var(--accent); box-shadow: 0 0 0 5px rgba(111,211,160,0.14); transform: scale(1.15); }
+    .dot-nav button:hover { transform: scale(1.1); }
+    .dot-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .animate { opacity: 1; transform: none; transition: none; }
+    }
+
+    @media (max-height: 700px) {
+      .slide-brand { display: none; }
+    }
+
+    @media (max-height: 760px) {
+      :root { --container-pad-y: 48px; }
+      .no { min-height: 130px; }
+      .stat-card { min-height: 26vh; }
+    }
+
+    @media (max-width: 1100px) {
+      :root { --container-pad-x: 40px; }
+      .cols-4, .cols-5, .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cols-3, .comparison-grid { grid-template-columns: 1fr; }
+      .camada { grid-template-columns: 1fr; gap: 10px; }
+      .camada + .camada::before { display: none; }
+      .decisao { grid-template-columns: 1fr; gap: 4px; }
+      .decisao .tag { justify-self: start; }
+      .decisao.cabecalho { display: none; }
+      .fluxo, .cadeia { grid-template-columns: 1fr; gap: 12px; }
+      .seta, .garfo { display: none; }
+      .slide, .slide-inner { height: auto; }
+    }
+    /* Parcial 2 */
+    .garfo .ramo { fill: none; stroke: rgba(111,211,160,0.6); stroke-width: 2; }
+    .org { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 22px; align-items: stretch; }
+    .org .card-grid { grid-template-rows: repeat(3, 1fr); }
+    .org .card p { font-size: 15.5px; }
+    .org .card b { color: var(--text); font-weight: 600; }
+    .arvore { margin: 0; padding: 24px 26px; border-radius: var(--radius-lg); border: 1px solid rgba(255,255,255,0.09); background: rgba(5,20,14,0.55); font: 400 clamp(13.5px, 1.05vw, 16px)/1.7 "IBM Plex Mono", monospace; color: var(--text-soft); white-space: pre; overflow: hidden; }
+    .arvore .d { color: var(--accent); }
+    .stat-card p { font-size: 14.5px; }
+    .padroes .card { padding: 16px 18px; gap: 6px; }
+    .padroes .card h3 { font-size: clamp(16px, 1.3vw, 19px); }
+    .padroes .card p { font-size: 14px; }
+    @media (max-width: 1100px) { .org { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav class="dot-nav" aria-label="Navegação entre slides"></nav>
+
+  <!-- Logo do EmiteJá e marcadores dos diagramas, reaproveitados nos slides -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#1f7a4d"/>
+      <path d="M19 12h19l9 9v31a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2z" fill="#ffffff"/>
+      <path d="M38 12v7a2 2 0 0 0 2 2h7z" fill="#bfe3cf"/>
+      <rect x="22" y="22" width="11" height="3" rx="1.5" fill="#9fb8aa"/>
+      <rect x="22" y="29" width="20" height="3" rx="1.5" fill="#9fb8aa"/>
+      <path d="M24.5 42.5l5 5 10-11" fill="none" stroke="#1f7a4d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <defs>
+      <marker id="seta-cheia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 Z" fill="#bfe3cf"/>
+      </marker>
+      <marker id="realiza" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
+        <path d="M0 0 L12 6 L0 12 Z" fill="#0e2b20" stroke="#6fd3a0" stroke-width="1.5"/>
+      </marker>
+      <marker id="composicao" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="16" markerHeight="10" orient="auto">
+        <path d="M0 5 L8 0 L16 5 L8 10 Z" fill="#bfe3cf"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <main class="presentation">
+  <main class="presentation">
+    <!-- 01 · Título -->
+    <section class="slide title-slide">
+      <div class="slide-inner">
+        <div class="slide-counter">01 / 11</div>
+        <div class="hero">
+          <div class="hero-logo animate delay-1">
+            <svg role="img" aria-label="Logo do EmiteJá"><use href="#logo"/></svg>
+            <span class="marca">Emite<em>Já</em></span>
+          </div>
+          <div class="eyebrow animate delay-2">Apresentação Final · Análise e Projeto de Sistemas · 2026.2</div>
+          <h1 class="animate delay-3">Uma venda, <span class="accent-text">um documento</span>, nunca dois</h1>
+          <p class="subtitle animate delay-4">Venda de motos com emissão simulada do documento fiscal: camadas, persistência que sobrevive ao reinício, padrões de projeto e 65 testes JUnit.</p>
+          <div class="hero-meta animate delay-5">
+            <div><span>Equipe · Grupo 04</span><b>Abraão Gomes · Ednaldo Guilherme · Kayk Thierry</b></div>
+            <div><span>Prof. Dr. Dorgival Netto</span><b class="mono">Abraaog/AutomacaoNotaFiscal</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Problema e escopo -->
+    <section class="slide grid-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">02 / 11</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Problema e escopo · Rota Motos (fictícia)</div>
+          <h2 class="animate delay-2">A venda é a origem do documento; o resultado volta para o estoque</h2>
+        </div>
+        <div class="card-grid">
+          <article class="card animate delay-2"><div class="card-label">O problema</div><p>Duas vendas para a mesma moto, nota emitida duas vezes por clique repetido e vendedor sem saber se a nota foi aceita.</p></article>
+          <article class="card destaque animate delay-3"><div class="card-label">4 casos de uso</div><p><b>UC01</b> vender · <b>UC02</b> emitir (simulado) · <b>UC03</b> cancelar · <b>UC04</b> configurar política e autorizador.</p></article>
+          <article class="card animate delay-4"><div class="card-label">10 regras · 3 perfis</div><p>RN01 a RN10. <b>Gerente</b> faz tudo, <b>Vendedor</b> vende e reenvia, <b>Contador</b> só consulta. Nada tem valor fiscal.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Arquitetura -->
+    <section class="slide layers-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">03 / 11</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Arquitetura · MVC em camadas</div>
+          <h2 class="animate delay-2">A tela só fala com a Loja; a Loja recebe tudo pelo construtor</h2>
+        </div>
+        <div class="camadas">
+          <div class="camada animate delay-2">
+            <div><h3>app</h3><div class="papel">View e controller</div></div>
+            <div class="pecas"><span class="peca">Main · só monta</span><span class="peca">TelaVenda · JOptionPane</span><span class="peca">Demonstracao</span></div>
+          </div>
+          <div class="camada animate delay-3">
+            <div><h3>servico</h3><div class="papel">Casos de uso e permissão</div></div>
+            <div class="pecas"><span class="peca">Loja (Facade)</span><span class="peca">ControleDeAcesso</span><span class="peca">ConfiguracaoSimulador</span></div>
+          </div>
+          <div class="camada animate delay-4">
+            <div><h3>repositorio · persistencia · integracao</h3><div class="papel">Contratos e implementações</div></div>
+            <div class="pecas"><span class="peca">RepositorioMotos/Clientes/Documentos</span><span class="peca">Transacao</span><span class="peca">Banco ▸ BancoArquivo, BancoMemoria</span><span class="peca">Autorizador ▸ Simulado</span></div>
+          </div>
+          <div class="camada dominio animate delay-5">
+            <div><h3>modelo</h3><div class="papel">Regras e estados</div></div>
+            <div class="pecas"><span class="peca">Moto</span><span class="peca">Venda</span><span class="peca">DocumentoFiscal + EstadoDocumento</span><span class="peca">PoliticaImposto ▸ A, B, C</span><span class="peca">Dinheiro</span><span class="peca">Perfil</span></div>
+          </div>
+        </div>
+        <div class="nota-camadas animate delay-5">
+          <span><b>Tudo ou nada:</b> uma venda grava moto, venda e documento de uma vez em <span class="mono">dados/emiteja.json</span></span>
+          <span><b>Testes:</b> trocam o arquivo por memória sem mudar o código</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Estados -->
+    <section class="slide diagram-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">04 / 11</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">DocumentoFiscal · EstadoDocumento.podeIrPara()</div>
+          <h2 class="animate delay-2">Toda mudança de estado passa pela máquina de estados</h2>
+        </div>
+        <div class="fluxo animate delay-3">
+          <div class="cadeia">
+            <div class="no"><span class="estado-dot s-rascunho">Rascunho</span><p>Imposto calculado e gravado (RN06).</p></div>
+            <div class="seta"></div>
+            <div class="no"><span class="estado-dot s-processando">Processando</span><p>Enviado pelo contrato Autorizador; conta a tentativa.</p></div>
+            <div class="seta"></div>
+            <div class="no"><span class="estado-dot s-autorizado">Resposta</span><p>Histórico com data e responsável.</p></div>
+          </div>
+          <svg class="garfo" viewBox="0 0 64 300" aria-hidden="true">
+            <path d="M0 150 C 32 150, 32 40, 60 40" class="ramo"/>
+            <path d="M0 150 L 60 150" class="ramo"/>
+            <path d="M0 150 C 32 150, 32 260, 60 260" class="ramo"/>
+          </svg>
+          <div class="saidas">
+            <div class="saida s-autorizado"><b>Autorizado</b><span>moto Vendida. Só a gerente cancela, em 24 h, com justificativa de 15+ caracteres.</span></div>
+            <div class="saida s-pendente"><b>Pendente</b><span>sem resposta; reenvio. Na 3ª tentativa sem resposta, Rejeitado (RN07).</span></div>
+            <div class="saida s-rejeitado"><b>Rejeitado</b><span>dados recusados. Cancelado é final: nenhuma transição sai dele.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Demonstração 1 -->
+    <section class="slide steps-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">05 / 11</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Demonstração · rodar.bat</div>
+          <h2 class="animate delay-2">Fluxo principal e repetição do comando</h2>
+        </div>
+        <ol class="steps-list">
+          <li class="step animate delay-1"><span class="step-num">01</span><div class="step-copy"><h3>marcos vende a CG 160 para Maria</h3><p>Menu 7: resumo com imposto previsto, documento Autorizado, e-mail simulado (Observer).</p></div><span class="tag">Autorizado</span></li>
+          <li class="step animate delay-2"><span class="step-num">02</span><div class="step-copy"><h3>Pedir de novo a emissão da V-0001</h3><p>Menu 8: mesmo documento nº 1, chamadas ao autorizador não mudam (RN01, RN02).</p></div><span class="tag">Repetição</span></li>
+          <li class="step animate delay-3"><span class="step-num">03</span><div class="step-copy"><h3>sandra deixa o autorizador Indisponível</h3><p>Menu 11 e venda da Fazer 250: fica Pendente. Volta Sucesso, menu 9: Autorizado.</p></div><span class="tag">Pendente</span></li>
+          <li class="step animate delay-4"><span class="step-num">04</span><div class="step-copy"><h3>Histórico do documento</h3><p>Menu 4: cada transição com data, hora e responsável.</p></div><span class="tag">RNF03</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 06 · Demonstração 2 -->
+    <section class="slide steps-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">06 / 11</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Demonstração · violações, perfis e persistência</div>
+          <h2 class="animate delay-2">O sistema recusa, explica e não perde nada</h2>
+        </div>
+        <ol class="steps-list">
+          <li class="step animate delay-1"><span class="step-num">05</span><div class="step-copy"><h3>Perfis</h3><p>marcos tenta cancelar e fabio tenta vender: acesso negado na camada de serviço.</p></div><span class="tag">RN08 · RN10</span></li>
+          <li class="step animate delay-2"><span class="step-num">06</span><div class="step-copy"><h3>Cancelar com "desistiu" e depois com justificativa válida</h3><p>Curta é recusada; válida cancela e a moto volta ao estoque. Cancelar de novo: transição proibida.</p></div><span class="tag">RN09</span></li>
+          <li class="step animate delay-3"><span class="step-num">07</span><div class="step-copy"><h3>Fechar, abrir dados/emiteja.json e reabrir</h3><p>Documentos, estados e estoque continuam iguais; a numeração segue.</p></div><span class="tag">Reinício</span></li>
+          <li class="step animate delay-4"><span class="step-num">08</span><div class="step-copy"><h3>demonstracao.bat · cenários 9 e 11</h3><p>Prazo de 24 h com relógio controlado; falha de disco no meio da venda não deixa nada pela metade.</p></div><span class="tag">Tudo ou nada</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 07 · Padrões -->
+    <section class="slide grid-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">07 / 11</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Padrões de projeto · criação e comportamento</div>
+          <h2 class="animate delay-2">Cada padrão resolve um problema real do EmiteJá</h2>
+        </div>
+        <div class="card-grid cols-4 padroes">
+          <article class="card destaque animate delay-1"><div class="card-label">Strategy</div><h3>PoliticaImposto</h3><p>Comparar formas de calcular o imposto sem mexer na emissão. Variantes A, B e C.</p></article>
+          <article class="card destaque animate delay-2"><div class="card-label">Observer</div><h3>Loja avisa observadores</h3><p>Cliente e painel avisados <b>depois de gravar</b>: operação desfeita não avisa.</p></article>
+          <article class="card animate delay-3"><div class="card-label">Factory Method</div><h3>CriadorObservador</h3><p><span class="mono">criarObservador()</span> abstrato, sobrescrito por cada criador; o Main não conhece as classes concretas.</p></article>
+          <article class="card animate delay-4"><div class="card-label">Singleton</div><h3>PainelDocumentos</h3><p>Visão única do estado. Custo: estado global, por isso os testes chamam <span class="mono">limpar()</span>.</p></article>
+          <article class="card animate delay-1"><div class="card-label">Facade</div><h3>Loja</h3><p>A tela não vê repositórios, autorizador nem observadores.</p></article>
+          <article class="card animate delay-2"><div class="card-label">Template Method</div><h3>calcular() · Banco</h3><p>Passo fixo na base; <span class="mono">aliquota()</span> e <span class="mono">ler()/gravar()</span> nas subclasses.</p></article>
+          <article class="card animate delay-3"><div class="card-label">Null Object</div><h3>NotificadorNulo</h3><p>Cliente sem e-mail, nenhum <span class="mono">if null</span>.</p></article>
+          <article class="card animate delay-4"><div class="card-label">Interface vs abstrata</div><h3>Notificador</h3><p>Só contrato: virou interface. Pessoa e PoliticaImposto têm o que herdar: abstratas.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · Extensão -->
+    <section class="slide grid-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">08 / 11</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Extensão com Strategy · Variante C</div>
+          <h2 class="animate delay-2" style="max-width:none">Imposto por faixa de preço sem tocar na Loja</h2>
+        </div>
+        <div class="org">
+          <pre class="arvore animate delay-2"><span class="d">class PorFaixaDePreco extends PoliticaImposto</span>
+  até R$ 20.000,00   6%
+  até R$ 40.000,00  10%
+  acima             14%
+
+<span class="d">CatalogoPoliticas.todas()</span>
+  List.of(new AliquotaUnica(),
+          new PorCilindrada(),
+          <span class="d">new PorFaixaDePreco()</span>)
+
+<span class="d">Biz 125 · R$ 13.490,00</span>  imposto R$ 809,40</pre>
+          <div class="card-grid">
+            <article class="card destaque animate delay-3"><div class="card-label">Acrescentado</div><p><b>PorFaixaDePreco</b> e dois testes: fronteiras 20.000,00 / 20.000,01 e uso pela Loja.</p></article>
+            <article class="card animate delay-4"><div class="card-label">Modificado</div><p>Uma linha em <b>CatalogoPoliticas</b>, para a opção aparecer no menu 11.</p></article>
+            <article class="card animate delay-5"><div class="card-label">Reutilizado</div><p><b>calcular()</b>, Loja, DocumentoFiscal, persistência e tela, sem nenhuma mudança.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · Testes -->
+    <section class="slide stats-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">09 / 11</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Testes automatizados · JUnit 5 + Maven</div>
+          <h2 class="animate delay-2"><span class="mono">./mvnw test</span> roda <span class="accent-text">tudo</span> com um comando</h2>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card destaque animate delay-1"><div class="stat-value">65</div><div class="stat-label">execuções aprovadas</div><p>38 métodos; os parametrizados cobrem partições diferentes.</p></div>
+          <div class="stat-card animate delay-2"><div class="stat-value">10</div><div class="stat-label">regras cobertas</div><p>RN01 a RN10, cada uma com caminho válido e violação.</p></div>
+          <div class="stat-card animate delay-3"><div class="stat-value">5</div><div class="stat-label">fronteiras</div><p>Cilindrada 160/161, preço 20.000,01, justificativa 14/15, prazo 24h/24h+1min, 3ª tentativa.</p></div>
+          <div class="stat-card animate delay-4"><div class="stat-value">2/2</div><div class="stat-label">defeitos detectados</div><p>Fronteira da justificativa e desfazer da transação.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Defeitos e melhoria -->
+    <section class="slide grid-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">10 / 11</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Validação e revisão crítica</div>
+          <h2 class="animate delay-2" style="max-width:none">Os testes pegam o erro; a revisão tirou um bug do caminho</h2>
+        </div>
+        <div class="org">
+          <pre class="arvore animate delay-2"><span class="d">Defeito 1 · DocumentoFiscal (RN08)</span>
+  length() &lt;  15   correto
+  length() &lt;= 15   rn08FronteiraDaJustificativa FALHA
+
+<span class="d">Defeito 2 · Banco.executar()</span>
+  catch { carregar(); throw }   correto
+  catch { throw }               falhaNaGravacaoDesfazTudo FALHA
+
+<span class="d">Melhoria · número do documento</span>
+  antes:  private static int proximoNumero = 1;
+  depois: maior número gravado + 1</pre>
+          <div class="card-grid">
+            <article class="card animate delay-3"><div class="card-label">Por que era um bug</div><p>Com persistência, ao reiniciar o contador estático voltaria a 1 e repetiria números. E vazava entre testes.</p></article>
+            <article class="card destaque animate delay-4"><div class="card-label">Prova</div><p><b>dadosSobrevivemAoReinicio</b> reabre o arquivo e confere que a próxima venda é a V-0003.</p></article>
+            <article class="card animate delay-5"><div class="card-label">Mesma revisão</div><p>Perfil saiu do domínio para o serviço; <b>double</b> virou <b>Dinheiro</b>; estados viraram enum.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · Encerramento -->
+    <section class="slide closing-slide">
+      <div class="slide-inner">
+        <div class="slide-counter">11 / 11</div>
+        <div class="closing-content">
+          <div class="hero-logo animate delay-1">
+            <svg role="img" aria-label="Logo do EmiteJá"><use href="#logo"/></svg>
+            <span class="marca">Emite<em>Já</em></span>
+          </div>
+          <h2 class="animate delay-2">Uso de IA <span class="accent-text">declarado e verificado</span></h2>
+          <p class="subtitle animate delay-3">Claude Code apoiou a refatoração, os testes e os documentos. Três interações registradas em docs/uso-de-ia.md: Notificador como interface, persistência tudo ou nada e o contador estático. Nada entrou sem rodar os testes.</p>
+          <div class="cta-row animate delay-4">
+            <a href="https://github.com/Abraaog/AutomacaoNotaFiscal" class="btn btn-primary" target="_blank" rel="noopener">Repositório no GitHub</a>
+          </div>
+          <div class="hero-meta animate delay-5">
+            <div><span>Equipe · Grupo 04</span><b>Abraão Gomes · Ednaldo Guilherme · Kayk Thierry</b></div>
+            <div><span>Obrigado</span><b>Perguntas?</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsContainer = document.querySelector('.dot-nav');
+
+    function scrollToSlide(index) {
+      const clamped = Math.max(0, Math.min(index, slides.length - 1));
+      slides[clamped].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function buildDots() {
+      slides.forEach((slide, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', `Ir para o slide ${index + 1}`);
+        btn.addEventListener('click', () => scrollToSlide(index));
+        dotsContainer.appendChild(btn);
+      });
+    }
+
+    function setActiveDot(index) {
+      dotsContainer.querySelectorAll('button').forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+        if (i === index) dot.setAttribute('aria-current', 'step');
+        else dot.removeAttribute('aria-current');
+      });
+    }
+
+    const slideObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveDot(slides.indexOf(entry.target));
+      });
+    }, { threshold: 0.6 });
+
+    const animationObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          animationObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    function initObservers() {
+      slides.forEach((slide) => slideObserver.observe(slide));
+      document.querySelectorAll('.animate').forEach((el) => animationObserver.observe(el));
+    }
+
+    function getCurrentSlideIndex() {
+      let closestIndex = 0;
+      let closestDistance = Infinity;
+      slides.forEach((slide, index) => {
+        const distance = Math.abs(slide.getBoundingClientRect().top);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = index;
+        }
+      });
+      return closestIndex;
+    }
+
+    document.addEventListener('keydown', (event) => {
+      const atual = getCurrentSlideIndex();
+      if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(event.key)) {
+        event.preventDefault();
+        scrollToSlide(atual + 1);
+      }
+      if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(event.key)) {
+        event.preventDefault();
+        scrollToSlide(atual - 1);
+      }
+      if (event.key === 'Home') { event.preventDefault(); scrollToSlide(0); }
+      if (event.key === 'End') { event.preventDefault(); scrollToSlide(slides.length - 1); }
+    });
+
+    buildDots();
+    initObservers();
+    setActiveDot(0);
+  </script>
+</body>
+</html>
