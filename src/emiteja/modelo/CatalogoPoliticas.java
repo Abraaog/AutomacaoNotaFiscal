@@ -9,6 +9,6 @@ public final class CatalogoPoliticas {
     }
 
     public static List<PoliticaImposto> todas() {
-        return List.of(new AliquotaUnica(), new PorCilindrada());
+        return List.of(new AliquotaUnica(), new PorCilindrada(), new PorFaixaDePreco());
     }
 }

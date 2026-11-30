@@ -82,4 +82,22 @@ class RegrasDoModeloTest {
         assertThrows(IllegalArgumentException.class, () -> Dinheiro.de("-1"));
         assertThrows(IllegalArgumentException.class, () -> Dinheiro.de("abc"));
     }
+
+    @ParameterizedTest(name = "Extensão, política C: R$ {0} paga R$ {1}")
+    @CsvSource({"20000.00, 1200.00", "20000.01, 2000.00", "40000.00, 4000.00", "40000.01, 5600.00"})
+    void politicaCRespeitaAsFronteirasDePreco(String preco, String imposto) {
+        Moto moto = Ambiente.novaMoto(300, preco);
+        assertEquals(Dinheiro.de(imposto), new PorFaixaDePreco().calcular(moto, moto.getPreco()));
+    }
+
+    @Test
+    @DisplayName("Extensão: a nova política aparece no catálogo e é usada pela Loja sem mudar a Loja")
+    void politicaCEntraPeloCatalogoEFuncionaNaVenda() {
+        assertTrue(CatalogoPoliticas.todas().stream().anyMatch(p -> p instanceof PorFaixaDePreco));
+        Ambiente ambiente = new Ambiente();
+        ambiente.loja.trocarPolitica(emiteja.app.DadosDemonstracao.GERENTE, new PorFaixaDePreco());
+        DocumentoFiscal documento = ambiente.venderCg160();
+        assertEquals(Dinheiro.de("959.40"), documento.getValorImposto());
+        assertTrue(documento.getPoliticaAplicada().startsWith("Variante C"));
+    }
 }
