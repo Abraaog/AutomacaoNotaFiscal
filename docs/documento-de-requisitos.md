@@ -1,7 +1,7 @@
 # Documento de Requisitos
 
 **Projeto EmiteJá: Automação de Emissão de Nota Fiscal e Gestão de Venda de Motos**
-Revisão 2.1
+Revisão 3.0
 
 | Elaboração | Elaboração | Elaboração | Aprovação |
 |---|---|---|---|
@@ -16,6 +16,7 @@ Revisão 2.1
 | 1.0 | Abraão, Ednaldo, Kayk | 05/11/2026 | Elaboração inicial do Documento de Requisitos do EmiteJá. |
 | 2.0 | Abraão, Ednaldo, Kayk | 05/11/2026 | Adequação ao tema do Grupo 04: inclusão da gestão de venda de motos, emissão simulada, contrato de integração, estados de processamento, prevenção de emissão duplicada e política didática de cálculo de imposto. |
 | 2.1 | Abraão | 11/11/2026 | Seção 8: protótipo publicado (tecnologias, telas, testes automatizados e dados de demonstração). |
+| 3.0 | Abraão, Ednaldo, Kayk | 30/11/2026 | Seção 8 reescrita para a implementação final em Java (Unidade III): camadas, persistência em JSON, perfis verificados no serviço, prazo de 24 horas no cancelamento (RN08) e Variante C da política de imposto. |
 
 ## 1. Introdução
 
@@ -438,36 +439,41 @@ A comunicação com o Autorizador Simulado usa requisições e respostas em JSON
 
 **Requisição repetida com a mesma chave de idempotência:** o simulador devolve a mesma resposta da primeira requisição, sem gerar novo protocolo. Isso reforça, do lado do autorizador, a prevenção de duplicidade garantida pelo EmiteJá (RN01, RN02).
 
-## 8. Protótipo do Sistema
+## 8. Implementação
 
-O protótipo está no repositório do projeto: telas na pasta `public/` (issue #6) e código da emissão simulada com testes em `src/` e `testes/` (issue #7). As instruções para executar estão no README.
+A implementação final está no repositório, em Java 17, com testes JUnit 5 executados pelo Maven Wrapper. As instruções para executar estão no README. A arquitetura, os padrões e as decisões estão em `docs/arquitetura.md` e `docs/registros-de-decisao.md`.
 
 ### 8.1 Tecnologias
 
-Node.js 22 ou superior, Express 5 e banco SQLite embutido (`node:sqlite`), sem serviços externos. As telas usam HTML, CSS e JavaScript sem framework. O código segue a arquitetura do projeto preliminar: domínio (`src/dominio`), aplicação (`src/aplicacao`), infraestrutura (`src/infra`) e interface (`public/`). O autorizador simulado implementa o contrato da seção 7.2.
+Java 17, interface em janelas (JOptionPane), persistência em um arquivo JSON (`dados/emiteja.json`) com gravação atômica, sem biblioteca externa para executar. Testes com JUnit 5.11 e Maven 3.9.9 (`./mvnw test`). O código segue MVC com camadas: domínio (`modelo`), aplicação (`servico`), contratos de repositório (`repositorio`), armazenamento (`persistencia`), integração com o autorizador (`integracao`) e interface (`app`). O autorizador simulado implementa o contrato da seção 7.2.
 
-### 8.2 Telas
+### 8.2 Funcionalidades por perfil
 
-| Tela | Perfis | Requisitos atendidos |
+| Menu | Perfis | Requisitos atendidos |
 |---|---|---|
-| Entrada | Todos | US01 |
-| Nova venda | Vendedor, Gerente | US03, US05, US06; RN03 (moto reservada na confirmação); prévia do imposto pela política ativa |
-| Documentos | Todos | US07; filtro por estado de processamento (seção 7.1) |
-| Documento (cupom) | Todos; ações por perfil | US07, US08, US09, US12; RN01 e RN02 (pedir de novo não duplica); RN07 (reenvio); RN08 e RN09 (cancelamento); histórico de transições |
-| Clientes | Vendedor, Gerente | US04; validação de CPF e CNPJ (RN05) |
-| Estoque | Vendedor, Gerente; cadastro só Gerente | US02, US03; validação de chassi (RN04) |
-| Painel do mês | Gerente, Contador | US13, US14 |
-| Configurações | Gerente | US10, US11 |
+| Ver estoque, clientes, documentos e histórico | Todos | US03, US07; histórico de transições com data e responsável (RNF03) |
+| Cadastrar moto | Gerente | US02; RN04 |
+| Cadastrar cliente | Vendedor, Gerente | US04; RN05 |
+| Registrar venda | Vendedor, Gerente | US05, US06; RN03; prévia do imposto pela política ativa (RN06) |
+| Pedir de novo a emissão | Vendedor, Gerente | US08; RN01 e RN02 |
+| Reenviar documento | Vendedor, Gerente | US11; RN07 |
+| Cancelar documento | Gerente | US12; RN08 e RN09 |
+| Configurações (política A, B ou C e cenário do autorizador) | Gerente | US10, US11 |
+| Painel de documentos | Todos | US07 |
 
-Todas as telas mostram a faixa "SIMULAÇÃO · sem valor fiscal" com a política ativa e o cenário do autorizador, e o documento traz o selo "SEM VALOR FISCAL".
+O Contador só consulta (RN10). Todos os documentos trazem a marca "SEM VALOR FISCAL - SIMULAÇÃO".
+
+**Política C (acrescentada na revisão 3.0):** até R$ 20.000,00, 6%; até R$ 40.000,00, 10%; acima, 14%.
 
 ### 8.3 Testes automatizados
 
-São 24 testes (`npm test`), todos aprovados:
-
-- **Domínio:** chassi (RN04), CPF e CNPJ (RN05), variantes A e B da política, incluindo o exemplo de 300 cc por R$ 25.000,00, máquina de estados (seção 7.1) e regras de cancelamento (RN08).
-- **Emissão:** venda autorizada, pedido repetido sem novo envio (RN01, RN02), moto em duas vendas (RN03), política registrada no documento (RN06), os três cenários do simulador (sucesso, rejeição e indisponível com três reenvios automáticos, RN07) e cancelamento com devolução da moto ao estoque (RN09).
+São 65 execuções de teste (38 métodos), todas aprovadas, cobrindo RN01 a RN10, fronteiras, autorização negada, transições proibidas, tudo ou nada, reinício e os padrões de projeto. Detalhes em `docs/relatorio-de-validacao.md` e `docs/matriz-de-rastreabilidade.md`.
 
 ### 8.4 Dados de demonstração
 
-Ao iniciar com o banco vazio, o sistema cria cinco usuários, doze motos, quatro clientes e três vendas, com documentos em estados diferentes. Os dados são fictícios.
+Ao iniciar sem o arquivo de dados, o sistema cria 5 motos e 3 clientes fictícios. Os usuários são `sandra` (Gerente), `marcos` (Vendedor) e `fabio` (Contador). Para voltar ao estado inicial, basta apagar a pasta `dados/` ou rodar `resetar.bat`.
+
+### 8.5 Fora desta entrega
+
+Autenticação com senha e HTTPS (US01, RNF05), filtros de consulta do estoque (US03), painel do mês (US13, US14) e reenvio automático com intervalo de 1 minuto (RN07: o reenvio é feito pelo comando "Reenviar").
+
