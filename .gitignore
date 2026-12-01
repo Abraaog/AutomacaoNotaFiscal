@@ -1,6 +1,6 @@
 ### IntelliJ IDEA ###
-.idea/workspace.xml
-.idea/shelf/
+.idea/*
+!.idea/misc.xml
 out/
 
 ### Maven ###

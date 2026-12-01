@@ -30,7 +30,7 @@ A emissão é **simulada**: nenhum documento tem valor fiscal e nenhum serviço 
 | `testar.bat` | `./mvnw test` (Linux/macOS) ou `mvnw.cmd test` (Windows) | roda os 65 testes JUnit 5 |
 | `resetar.bat` | apagar a pasta `dados/` | volta ao estado inicial; na próxima execução os dados fictícios são recriados |
 
-**No IntelliJ:** abra o `pom.xml` com File > Open e escolha "Open as Project". O projeto é Maven: o IntelliJ lê do `pom.xml` as pastas `src` e `teste` e baixa o JUnit. Se aparecer `ClassNotFoundException`, feche o projeto, apague a pasta `.idea` e abra o `pom.xml` de novo.
+**No IntelliJ:** File > Open e escolha a pasta do projeto (a que tem o `pom.xml`). O projeto já vem configurado como Maven: o IntelliJ carrega `src`, `teste` e o JUnit sozinho; espere a barra de progresso terminar e rode a classe `Main` ou `Demonstracao`.
 
 **Usuários de demonstração:** `sandra` (Gerente: faz tudo), `marcos` (Vendedor: clientes, vendas e reenvio) e `fabio` (Contador: só consulta). Não há senha; o perfil é escolhido ao entrar.
 
