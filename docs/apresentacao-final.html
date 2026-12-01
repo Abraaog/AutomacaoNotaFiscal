@@ -495,11 +495,10 @@
   </svg>
 
   <main class="presentation">
-  <main class="presentation">
-    <!-- 01 · Título -->
+    <!-- 01 · Capa (Kayk) -->
     <section class="slide title-slide">
       <div class="slide-inner">
-        <div class="slide-counter">01 / 11</div>
+        <div class="slide-counter">01 / 20</div>
         <div class="hero">
           <div class="hero-logo animate delay-1">
             <svg role="img" aria-label="Logo do EmiteJá"><use href="#logo"/></svg>
@@ -507,45 +506,87 @@
           </div>
           <div class="eyebrow animate delay-2">Automação de Emissão de Nota Fiscal e Gestão de Venda de Motos</div>
           <h1 class="animate delay-3">Uma venda, <span class="accent-text">um documento</span>, nunca dois</h1>
-          <p class="subtitle animate delay-4">Finalidade: ao confirmar a venda de uma moto, o EmiteJá gera, envia e acompanha o documento fiscal dessa venda, sem vender a mesma moto duas vezes nem emitir duas notas para a mesma venda. Emissão simulada, sem valor fiscal.</p>
+          <p class="subtitle animate delay-4">Ao confirmar a venda de uma moto, o EmiteJá gera, envia e acompanha o documento fiscal dessa venda, sem vender a mesma moto duas vezes nem emitir duas notas para a mesma venda. Emissão simulada, sem valor fiscal.</p>
           <div class="hero-meta animate delay-5">
-            <div><span>Equipe · Grupo 04</span><b>Abraão Gomes · Ednaldo Guilherme · Kayk Thierry</b></div>
-            <div><span>Prof. Dr. Dorgival Netto</span><b class="mono">Abraaog/AutomacaoNotaFiscal</b></div>
+            <div><span>Grupo 04 · APS 2026.2</span><b>Kayk Thierry · Ednaldo Guilherme · Abraão Gomes</b></div>
+            <div><span>Prof. Dr. Dorgival Netto · UFPB Campus IV</span><b class="mono">Abraaog/AutomacaoNotaFiscal</b></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02 · Problema e escopo -->
+    <!-- 02 · Problema (Kayk) -->
     <section class="slide grid-slide">
       <div class="slide-inner">
         <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
-        <div class="slide-counter">02 / 11</div>
+        <div class="slide-counter">02 / 20</div>
         <div class="section-heading">
-          <div class="eyebrow animate delay-1">Problema e escopo · Rota Motos (fictícia)</div>
+          <div class="eyebrow animate delay-1">O problema · Rota Motos, revenda fictícia de motos novas</div>
           <h2 class="animate delay-2">A venda é a origem do documento; o resultado volta para o estoque</h2>
         </div>
         <div class="card-grid">
-          <article class="card animate delay-2"><div class="card-label">O problema</div><p>Duas vendas para a mesma moto, nota emitida duas vezes por clique repetido e vendedor sem saber se a nota foi aceita.</p></article>
-          <article class="card destaque animate delay-3"><div class="card-label">4 casos de uso</div><p><b>UC01</b> vender · <b>UC02</b> emitir (simulado) · <b>UC03</b> cancelar · <b>UC04</b> configurar política e autorizador.</p></article>
-          <article class="card animate delay-4"><div class="card-label">10 regras · 3 perfis</div><p>RN01 a RN10. <b>Gerente</b> faz tudo, <b>Vendedor</b> vende e reenvia, <b>Contador</b> só consulta. Nada tem valor fiscal.</p></article>
+          <article class="card animate delay-2"><div class="card-label">Dor 1</div><h3>Moto vendida duas vezes</h3><p>Dois vendedores fechavam negócio com a mesma moto.</p></article>
+          <article class="card animate delay-3"><div class="card-label">Dor 2</div><h3>Nota emitida em dobro</h3><p>Um clique repetido gerava duas notas para a mesma venda.</p></article>
+          <article class="card animate delay-4"><div class="card-label">Dor 3</div><h3>Situação desconhecida</h3><p>O vendedor não sabia se a nota foi aceita, recusada ou ficou parada.</p></article>
+        </div>
+        <div class="nota-camadas animate delay-5">
+          <span><b>Venda confirmada:</b> gera exatamente 1 documento</span>
+          <span><b>Autorizado:</b> moto Vendida</span>
+          <span><b>Cancelado:</b> venda cancelada e moto Disponível</span>
         </div>
       </div>
     </section>
 
-    <!-- 03 · Arquitetura -->
+    <!-- 03 · Desafio do Grupo 04 (Kayk) -->
+    <section class="slide grid-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">03 / 20</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Desafio específico do Grupo 04</div>
+          <h2 class="animate delay-2">Cada parte do desafio tem um lugar no código</h2>
+        </div>
+        <div class="card-grid">
+          <article class="card destaque animate delay-1"><div class="card-label">Escopo e relação</div><p>Venda <b>1 : 0..1</b> Documento. O resultado do documento muda a venda e o estoque.</p></article>
+          <article class="card animate delay-2"><div class="card-label">Emissão simulada, venda válida</div><p>Moto Disponível e cliente com CPF/CNPJ válido. Todo documento: <b>sem valor fiscal</b>.</p></article>
+          <article class="card animate delay-3"><div class="card-label">Estados de processamento</div><p>6 estados em <span class="mono">EstadoDocumento</span>; transição proibida é recusada.</p></article>
+          <article class="card destaque animate delay-1"><div class="card-label">Sem emissão duplicada</div><p>Chave = código da venda. <span class="mono">solicitarEmissao()</span> devolve o mesmo documento.</p></article>
+          <article class="card animate delay-2"><div class="card-label">Contrato com sucesso e falha</div><p>Interface <span class="mono">Autorizador</span>: Sucesso, Rejeição ou Indisponível. Nenhum serviço do governo.</p></article>
+          <article class="card animate delay-3"><div class="card-label">Política didática variável</div><p>Imposto didático com 3 variantes (Strategy): <b>A</b> fixa, <b>B</b> cilindrada, <b>C</b> faixa de preço.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Casos de uso, regras e perfis (Kayk) -->
+    <section class="slide grid-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">04 / 20</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Escopo implementado</div>
+          <h2 class="animate delay-2">4 casos de uso, 10 regras, 3 perfis</h2>
+        </div>
+        <div class="card-grid">
+          <article class="card destaque animate delay-1"><div class="card-label">Casos de uso</div><p><b>UC01</b> registrar e confirmar venda<br><b>UC02</b> emitir documento simulado<br><b>UC03</b> cancelar documento<br><b>UC04</b> configurar política e cenário</p></article>
+          <article class="card animate delay-2"><div class="card-label">Regras de negócio</div><p><b>Estado:</b> RN03 moto Disponível, Reservada, Vendida · RN07 Pendente e 3 tentativas<br><b>Consistência:</b> RN04 chassi · RN05 CPF/CNPJ · RN09 cancelar devolve a moto<br><b>Duplicidade:</b> RN01, RN02 · <b>Política:</b> RN06</p></article>
+          <article class="card animate delay-3"><div class="card-label">Perfis (verificados no serviço)</div><p><b>Vendedor</b> (marcos): vende e reenvia<br><b>Gerente</b> (sandra): tudo, inclusive cancelar e configurar (RN08)<br><b>Contador</b> (fabio): só consulta (RN10)</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Arquitetura (Kayk) -->
     <section class="slide layers-slide">
       <div class="slide-inner">
         <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
-        <div class="slide-counter">03 / 11</div>
+        <div class="slide-counter">05 / 20</div>
         <div class="section-heading">
-          <div class="eyebrow animate delay-1">Arquitetura · MVC em camadas</div>
+          <div class="eyebrow animate delay-1">Arquitetura · MVC em camadas · Java 17</div>
           <h2 class="animate delay-2">A tela só fala com a Loja; a Loja recebe tudo pelo construtor</h2>
         </div>
         <div class="camadas">
           <div class="camada animate delay-2">
             <div><h3>app</h3><div class="papel">View e controller</div></div>
-            <div class="pecas"><span class="peca">Main · só monta</span><span class="peca">TelaVenda · JOptionPane</span><span class="peca">Demonstracao</span></div>
+            <div class="pecas"><span class="peca">Main · só monta</span><span class="peca">TelaVenda · JOptionPane</span><span class="peca">Demonstracao · console</span></div>
           </div>
           <div class="camada animate delay-3">
             <div><h3>servico</h3><div class="papel">Casos de uso e permissão</div></div>
@@ -557,23 +598,58 @@
           </div>
           <div class="camada dominio animate delay-5">
             <div><h3>modelo</h3><div class="papel">Regras e estados</div></div>
-            <div class="pecas"><span class="peca">Moto</span><span class="peca">Venda</span><span class="peca">DocumentoFiscal + EstadoDocumento</span><span class="peca">PoliticaImposto ▸ A, B, C</span><span class="peca">Dinheiro</span><span class="peca">Perfil</span></div>
+            <div class="pecas"><span class="peca">Moto</span><span class="peca">Venda</span><span class="peca">DocumentoFiscal + EstadoDocumento</span><span class="peca">PoliticaImposto ▸ A, B, C</span><span class="peca">Dinheiro</span><span class="peca">Perfil · Permissao</span></div>
           </div>
         </div>
         <div class="nota-camadas animate delay-5">
-          <span><b>Tudo ou nada:</b> uma venda grava moto, venda e documento de uma vez em <span class="mono">dados/emiteja.json</span></span>
-          <span><b>Testes:</b> trocam o arquivo por memória sem mudar o código</span>
+          <span><b>Regra fora da tela e do Main</b></span>
+          <span><b>Tela nunca acessa a persistência</b></span>
+          <span><b>Testes</b> trocam arquivo e relógio sem mudar o domínio</span>
         </div>
       </div>
     </section>
 
-    <!-- 04 · Estados -->
+    <!-- 06 · Diagrama de classes (Kayk) -->
+    <section class="slide grid-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">06 / 20</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Diagrama de classes · resumo (completo em docs/arquitetura.md)</div>
+          <h2 class="animate delay-2" style="max-width:none">A multiplicidade já expressa a regra</h2>
+        </div>
+        <div class="org">
+          <pre class="arvore animate delay-2"><span class="d">Loja «Facade»</span>
+  ├── politicaAtiva  1 ──► <span class="d">PoliticaImposto «Strategy»</span>
+  │                           ▲ AliquotaUnica · PorCilindrada · PorFaixaDePreco
+  ├── observadores 0..* ──► <span class="d">ObservadorDocumento «Observer»</span>
+  └── usa ──► Repositorio* · Transacao · Autorizador «interfaces»
+
+<span class="d">Venda</span>
+  ├── 1 ──► Moto        (situação: Disponível, Reservada, Vendida)
+  ├── 1 ──► Cliente     (CPF ou CNPJ)
+  └── 1 ──► Usuario     (vendedor)
+
+<span class="d">DocumentoFiscal</span>
+  ├── 1 ──► Venda        (cada venda: no máximo 1 documento)
+  ├── estado ──► EstadoDocumento
+  └── grava a política usada e o imposto</pre>
+          <div class="card-grid">
+            <article class="card destaque animate delay-3"><div class="card-label">Venda 1 : 0..1 Documento</div><p>É a multiplicidade que impede o segundo documento (RN01).</p></article>
+            <article class="card animate delay-4"><div class="card-label">Contratos</div><p>A Loja depende de interfaces; quem implementa fica em persistencia e integracao.</p></article>
+            <article class="card animate delay-5"><div class="card-label">Tipos próprios</div><p><b>Dinheiro</b> (BigDecimal), enums de estado, perfil e permissão.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · Estados (Abraão) -->
     <section class="slide diagram-slide">
       <div class="slide-inner">
         <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
-        <div class="slide-counter">04 / 11</div>
+        <div class="slide-counter">07 / 20</div>
         <div class="section-heading">
-          <div class="eyebrow animate delay-1">DocumentoFiscal · EstadoDocumento.podeIrPara()</div>
+          <div class="eyebrow animate delay-1">Estados de processamento · EstadoDocumento.podeIrPara()</div>
           <h2 class="animate delay-2">Toda mudança de estado passa pela máquina de estados</h2>
         </div>
         <div class="fluxo animate delay-3">
@@ -582,7 +658,7 @@
             <div class="seta"></div>
             <div class="no"><span class="estado-dot s-processando">Processando</span><p>Enviado pelo contrato Autorizador; conta a tentativa.</p></div>
             <div class="seta"></div>
-            <div class="no"><span class="estado-dot s-autorizado">Resposta</span><p>Histórico com data e responsável.</p></div>
+            <div class="no"><span class="estado-dot s-autorizado">Resposta</span><p>Cada mudança vai para o histórico com data e responsável.</p></div>
           </div>
           <svg class="garfo" viewBox="0 0 64 300" aria-hidden="true">
             <path d="M0 150 C 32 150, 32 40, 60 40" class="ramo"/>
@@ -590,77 +666,199 @@
             <path d="M0 150 C 32 150, 32 260, 60 260" class="ramo"/>
           </svg>
           <div class="saidas">
-            <div class="saida s-autorizado"><b>Autorizado</b><span>moto Vendida. Só a gerente cancela, em 24 h, com justificativa de 15+ caracteres.</span></div>
-            <div class="saida s-pendente"><b>Pendente</b><span>sem resposta; reenvio. Na 3ª tentativa sem resposta, Rejeitado (RN07).</span></div>
-            <div class="saida s-rejeitado"><b>Rejeitado</b><span>dados recusados. Cancelado é final: nenhuma transição sai dele.</span></div>
+            <div class="saida s-autorizado"><b>Autorizado</b><span>moto Vendida. Só vai para Cancelado (gerente, 24 h, justificativa de 15+). Cancelado é final.</span></div>
+            <div class="saida s-pendente"><b>Pendente</b><span>sem resposta (falha técnica). Reenvia; na 3ª tentativa sem resposta, Rejeitado (RN07).</span></div>
+            <div class="saida s-rejeitado"><b>Rejeitado</b><span>resposta "não" (falha de negócio), com motivo. Pode ser reenviado.</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 05 · Demonstração 1 -->
+    <!-- 08 · Contrato de integração (Abraão) -->
+    <section class="slide grid-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">08 / 20</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Contrato de integração · pacote integracao</div>
+          <h2 class="animate delay-2" style="max-width:none">A Loja só conhece a interface Autorizador</h2>
+        </div>
+        <div class="org">
+          <pre class="arvore animate delay-2"><span class="d">interface Autorizador</span>
+  RespostaAutorizador autorizar(RequisicaoAutorizacao)
+  RespostaAutorizador cancelar(protocolo, justificativa)
+
+<span class="d">RequisicaoAutorizacao</span>
+  chave de idempotência = "VENDA-" + código da venda
+
+<span class="d">AutorizadorSimulado implements Autorizador</span>
+  cenário escolhido no menu 11 (só a gerente)
+  mesma chave ──► mesma resposta</pre>
+          <div class="card-grid">
+            <article class="card destaque animate delay-3"><div class="card-label">Sucesso</div><p>Devolve <b>protocolo</b>. Documento Autorizado, moto Vendida.</p></article>
+            <article class="card animate delay-4"><div class="card-label">Rejeição · falha de negócio</div><p>Devolve <b>motivo</b>. Documento Rejeitado; pode ser reenviado.</p></article>
+            <article class="card animate delay-5"><div class="card-label">Indisponível · falha técnica</div><p>Sem resposta. Documento <b>Pendente</b>; a moto fica Reservada.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · Demonstração 1 (Abraão) -->
     <section class="slide steps-slide">
       <div class="slide-inner">
         <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
-        <div class="slide-counter">05 / 11</div>
+        <div class="slide-counter">09 / 20</div>
         <div class="section-heading">
-          <div class="eyebrow animate delay-1">Demonstração · rodar.bat</div>
+          <div class="eyebrow animate delay-1">Demonstração ao vivo · rodar.bat · entrar como marcos (vendedor)</div>
           <h2 class="animate delay-2">Fluxo principal e repetição do comando</h2>
         </div>
         <ol class="steps-list">
-          <li class="step animate delay-1"><span class="step-num">01</span><div class="step-copy"><h3>marcos vende a CG 160 para Maria</h3><p>Menu 7: resumo com imposto previsto, documento Autorizado, e-mail simulado (Observer).</p></div><span class="tag">Autorizado</span></li>
-          <li class="step animate delay-2"><span class="step-num">02</span><div class="step-copy"><h3>Pedir de novo a emissão da V-0001</h3><p>Menu 8: mesmo documento nº 1, chamadas ao autorizador não mudam (RN01, RN02).</p></div><span class="tag">Repetição</span></li>
-          <li class="step animate delay-3"><span class="step-num">03</span><div class="step-copy"><h3>sandra deixa o autorizador Indisponível</h3><p>Menu 11 e venda da Fazer 250: fica Pendente. Volta Sucesso, menu 9: Autorizado.</p></div><span class="tag">Pendente</span></li>
-          <li class="step animate delay-4"><span class="step-num">04</span><div class="step-copy"><h3>Histórico do documento</h3><p>Menu 4: cada transição com data, hora e responsável.</p></div><span class="tag">RNF03</span></li>
+          <li class="step animate delay-1"><span class="step-num">01</span><div class="step-copy"><h3>Menu 1: estoque com 5 motos disponíveis</h3><p>Dados fictícios recriados pelo resetar.bat.</p></div><span class="tag">Estoque</span></li>
+          <li class="step animate delay-2"><span class="step-num">02</span><div class="step-copy"><h3>Menu 7: CG 160 Fan para Maria Souza</h3><p>Autorizado, com protocolo. Imposto R$ 1.599,00 (Variante A, 10%). E-mail no console (Observer).</p></div><span class="tag">Autorizado</span></li>
+          <li class="step animate delay-3"><span class="step-num">03</span><div class="step-copy"><h3>Menu 1: a CG 160 agora está Vendida</h3><p>O resultado do documento voltou para o estoque.</p></div><span class="tag">RN03</span></li>
+          <li class="step animate delay-4"><span class="step-num">04</span><div class="step-copy"><h3>Menu 8: pedir de novo a emissão da V-0001</h3><p>Volta o <b>mesmo documento nº 1</b>, sem chamar o autorizador e sem gravar.</p></div><span class="tag">RN01 · RN02</span></li>
+          <li class="step animate delay-5"><span class="step-num">05</span><div class="step-copy"><h3>Menu 4: histórico do documento</h3><p>Cada estado com data, hora e responsável.</p></div><span class="tag">Estados</span></li>
         </ol>
       </div>
     </section>
 
-    <!-- 06 · Demonstração 2 -->
+    <!-- 10 · Demonstração 2 (Abraão) -->
     <section class="slide steps-slide">
       <div class="slide-inner">
         <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
-        <div class="slide-counter">06 / 11</div>
+        <div class="slide-counter">10 / 20</div>
         <div class="section-heading">
-          <div class="eyebrow animate delay-1">Demonstração · violações, perfis e persistência</div>
+          <div class="eyebrow animate delay-1">Demonstração ao vivo · violações, perfis e falha do autorizador</div>
           <h2 class="animate delay-2">O sistema recusa, explica e não perde nada</h2>
         </div>
         <ol class="steps-list">
-          <li class="step animate delay-1"><span class="step-num">05</span><div class="step-copy"><h3>Perfis</h3><p>marcos tenta cancelar e fabio tenta vender: acesso negado na camada de serviço.</p></div><span class="tag">RN08 · RN10</span></li>
-          <li class="step animate delay-2"><span class="step-num">06</span><div class="step-copy"><h3>Cancelar com "desistiu" e depois com justificativa válida</h3><p>Curta é recusada; válida cancela e a moto volta ao estoque. Cancelar de novo: transição proibida.</p></div><span class="tag">RN09</span></li>
-          <li class="step animate delay-3"><span class="step-num">07</span><div class="step-copy"><h3>Fechar, abrir dados/emiteja.json e reabrir</h3><p>Documentos, estados e estoque continuam iguais; a numeração segue.</p></div><span class="tag">Reinício</span></li>
-          <li class="step animate delay-4"><span class="step-num">08</span><div class="step-copy"><h3>demonstracao.bat · cenários 9 e 11</h3><p>Prazo de 24 h com relógio controlado; falha de disco no meio da venda não deixa nada pela metade.</p></div><span class="tag">Tudo ou nada</span></li>
+          <li class="step animate delay-1"><span class="step-num">06</span><div class="step-copy"><h3>Vender de novo a CG 160</h3><p>Recusado: a moto não está Disponível.</p></div><span class="tag">RN03</span></li>
+          <li class="step animate delay-2"><span class="step-num">07</span><div class="step-copy"><h3>fabio (contador) tenta vender</h3><p>Recusado pela camada de serviço, não pela tela.</p></div><span class="tag">RN10</span></li>
+          <li class="step animate delay-3"><span class="step-num">08</span><div class="step-copy"><h3>sandra: cenário Indisponível, Fazer 250 para João</h3><p>Pendente; moto Reservada. Volta o cenário Sucesso, menu 9 reenvia: Autorizado.</p></div><span class="tag">RN07</span></li>
+          <li class="step animate delay-4"><span class="step-num">09</span><div class="step-copy"><h3>Cancelar o documento 1</h3><p>"erro" é recusado (menos de 15). "cliente desistiu da compra" cancela e a CG 160 volta ao estoque. Cancelar de novo: recusado.</p></div><span class="tag">RN08 · RN09</span></li>
         </ol>
       </div>
     </section>
 
-    <!-- 07 · Padrões -->
+    <!-- 11 · Persistência (Abraão) -->
     <section class="slide grid-slide">
       <div class="slide-inner">
         <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
-        <div class="slide-counter">07 / 11</div>
+        <div class="slide-counter">11 / 20</div>
         <div class="section-heading">
-          <div class="eyebrow animate delay-1">Padrões de projeto · criação e comportamento</div>
-          <h2 class="animate delay-2">Cada padrão resolve um problema real do EmiteJá</h2>
+          <div class="eyebrow animate delay-1">Persistência e integridade · dados/emiteja.json</div>
+          <h2 class="animate delay-2" style="max-width:none">Reiniciou, está tudo lá; erro no meio não deixa nada pela metade</h2>
         </div>
-        <div class="card-grid cols-4 padroes">
-          <article class="card destaque animate delay-1"><div class="card-label">Strategy</div><h3>PoliticaImposto</h3><p>Comparar formas de calcular o imposto sem mexer na emissão. Variantes A, B e C.</p></article>
-          <article class="card destaque animate delay-2"><div class="card-label">Observer</div><h3>Loja avisa observadores</h3><p>Cliente e painel avisados <b>depois de gravar</b>: operação desfeita não avisa.</p></article>
-          <article class="card animate delay-3"><div class="card-label">Factory Method</div><h3>CriadorObservador</h3><p><span class="mono">criarObservador()</span> abstrato, sobrescrito por cada criador; o Main não conhece as classes concretas.</p></article>
-          <article class="card animate delay-4"><div class="card-label">Singleton</div><h3>PainelDocumentos</h3><p>Visão única do estado. Custo: estado global, por isso os testes chamam <span class="mono">limpar()</span>.</p></article>
-          <article class="card animate delay-1"><div class="card-label">Facade</div><h3>Loja</h3><p>A tela não vê repositórios, autorizador nem observadores.</p></article>
-          <article class="card animate delay-2"><div class="card-label">Template Method</div><h3>calcular() · Banco</h3><p>Passo fixo na base; <span class="mono">aliquota()</span> e <span class="mono">ler()/gravar()</span> nas subclasses.</p></article>
-          <article class="card animate delay-3"><div class="card-label">Null Object</div><h3>NotificadorNulo</h3><p>Cliente sem e-mail, nenhum <span class="mono">if null</span>.</p></article>
-          <article class="card animate delay-4"><div class="card-label">Interface vs abstrata</div><h3>Notificador</h3><p>Só contrato: virou interface. Pessoa e PoliticaImposto têm o que herdar: abstratas.</p></article>
+        <div class="org">
+          <pre class="arvore animate delay-2"><span class="d">Banco.executar(operacao)</span>
+  try {
+    resultado = operacao.get();   // moto + venda + documento
+    gravar(montarConteudo());     // arquivo inteiro de uma vez
+  } catch (RuntimeException erro) {
+    carregar();                   // volta ao último estado gravado
+    throw erro;
+  }
+
+<span class="d">BancoArquivo.gravar()</span>
+  escreve emiteja.json.tmp
+  Files.move(tmp, oficial, ATOMIC_MOVE)</pre>
+          <div class="card-grid">
+            <article class="card destaque animate delay-3"><div class="card-label">Reinício</div><p>Menu 0, abrir de novo: documentos, estados e estoque continuam. Teste <b>dadosSobrevivemAoReinicio</b>.</p></article>
+            <article class="card animate delay-4"><div class="card-label">Tudo ou nada</div><p>Cenário 11 do console força falha no meio da venda: a moto continua Disponível. Teste <b>falhaNaGravacaoDesfazTudo</b>.</p></article>
+            <article class="card animate delay-5"><div class="card-label">Consistência</div><p>Chassi, CPF/CNPJ e número únicos; referência inexistente recusada; resetar.bat volta ao início.</p></article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 08 · Extensão -->
+    <!-- 12 · Strategy (Ednaldo) -->
     <section class="slide grid-slide">
       <div class="slide-inner">
         <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
-        <div class="slide-counter">08 / 11</div>
+        <div class="slide-counter">12 / 20</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Padrão 1 · Strategy · comportamental</div>
+          <h2 class="animate delay-2" style="max-width:none">Trocar o cálculo do imposto é trocar um objeto</h2>
+        </div>
+        <div class="org">
+          <pre class="arvore animate delay-2"><span class="d">abstract class PoliticaImposto</span>
+  final Dinheiro calcular(moto, valor)
+      return valor × aliquota(moto, valor)
+  abstract BigDecimal aliquota(moto, valor)
+
+<span class="d">A · AliquotaUnica</span>    10% sempre
+<span class="d">B · PorCilindrada</span>     até 160 cc 8% · até 500 cc 12% · acima 18%
+<span class="d">C · PorFaixaDePreco</span>   até R$ 20 mil 6% · até R$ 40 mil 10% · acima 14%
+
+<span class="d">CG 160 · R$ 15.990,00</span>   A R$ 1.599,00 · B R$ 1.279,20 · C R$ 959,40</pre>
+          <div class="card-grid">
+            <article class="card animate delay-3"><div class="card-label">Problema</div><p>A gerente quer comparar formas de calcular. Um <span class="mono">switch</span> no documento mudaria a emissão a cada regra nova.</p></article>
+            <article class="card destaque animate delay-4"><div class="card-label">Benefício</div><p>A Loja só guarda a política ativa. O documento <b>grava</b> a política usada: trocar depois não recalcula.</p></article>
+            <article class="card animate delay-5"><div class="card-label">Teste</div><p><b>politicaBRespeitaAsFronteirasDeCilindrada</b> (160/161, 500/501) e <b>rn06PoliticaGravadaNoDocumento</b>.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 · Observer e Factory Method (Ednaldo) -->
+    <section class="slide grid-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">13 / 20</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Padrão 2 · Observer (comportamental) · Padrão 3 · Factory Method (criação)</div>
+          <h2 class="animate delay-2" style="max-width:none">Avisar sem acoplar, criar sem conhecer a classe</h2>
+        </div>
+        <div class="org">
+          <pre class="arvore animate delay-2"><span class="d">interface ObservadorDocumento</span>
+  void documentoAtualizado(DocumentoFiscal)
+     ▲ NotificadorCliente   (e-mail simulado)
+     ▲ PainelDocumentos     (Singleton)
+
+<span class="d">Loja</span>: grava ──► depois avisa os observadores
+
+<span class="d">abstract class CriadorObservador</span>
+  abstract ObservadorDocumento criarObservador()
+  cadastrarNaLoja(loja)  // passo comum, chama criarObservador()
+     ▲ CriadorNotificadorCliente
+     ▲ CriadorPainel</pre>
+          <div class="card-grid">
+            <article class="card destaque animate delay-3"><div class="card-label">Observer</div><p>Cliente e painel avisados <b>depois de gravar</b>: operação desfeita não gera aviso falso. Teste <b>observerSoRecebeOQueFoiGravado</b>.</p></article>
+            <article class="card animate delay-4"><div class="card-label">Factory Method</div><p>Método de fábrica <b>abstrato e sobrescrito</b>, não um if/else estático. O Main não conhece as classes concretas.</p></article>
+            <article class="card animate delay-5"><div class="card-label">Teste</div><p><b>factoryMethodDelegaACriacao</b>: cada criador entrega o observador certo e o cadastra na Loja.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 · Singleton, Facade e extras (Ednaldo) -->
+    <section class="slide grid-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">14 / 20</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Padrão 4 · Singleton (criação) · Padrão 5 · Facade (estrutural) · extras</div>
+          <h2 class="animate delay-2">Cada padrão com problema, custo e teste</h2>
+        </div>
+        <div class="card-grid cols-4 padroes">
+          <article class="card destaque animate delay-1"><div class="card-label">Singleton</div><h3>PainelDocumentos</h3><p>Uma visão única do estado dos documentos. <b>Custo:</b> estado global; os testes chamam <span class="mono">limpar()</span>, e os dados oficiais ficam no Banco.</p></article>
+          <article class="card destaque animate delay-2"><div class="card-label">Facade</div><h3>Loja</h3><p>A tela não vê repositórios, autorizador nem observadores. A persistência muda sem mexer na tela.</p></article>
+          <article class="card animate delay-3"><div class="card-label">Template Method</div><h3>calcular() · Banco</h3><p>Passo fixo na base; <span class="mono">aliquota()</span> e <span class="mono">ler()/gravar()</span> nas subclasses.</p></article>
+          <article class="card animate delay-4"><div class="card-label">Null Object</div><h3>NotificadorNulo</h3><p>Cliente sem e-mail, nenhum <span class="mono">if (email == null)</span>.</p></article>
+        </div>
+        <div class="nota-camadas animate delay-5">
+          <span><b>4 GoF obrigatórios:</b> Strategy, Observer, Factory Method, Singleton (+ Facade)</span>
+          <span><b>3 categorias:</b> criação, estrutura e comportamento</span>
+          <span><b>PadroesTest:</b> 1 teste por padrão</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 · Extensão (Ednaldo) -->
+    <section class="slide grid-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">15 / 20</div>
         <div class="section-heading">
           <div class="eyebrow animate delay-1">Extensão com Strategy · Variante C</div>
           <h2 class="animate delay-2" style="max-width:none">Imposto por faixa de preço sem tocar na Loja</h2>
@@ -674,11 +872,12 @@
 <span class="d">CatalogoPoliticas.todas()</span>
   List.of(new AliquotaUnica(),
           new PorCilindrada(),
-          <span class="d">new PorFaixaDePreco()</span>)
+          <span class="d">new PorFaixaDePreco()</span>)   ◄ a única linha nova
 
-<span class="d">Biz 125 · R$ 13.490,00</span>  imposto R$ 809,40</pre>
+<span class="d">Ao vivo:</span> menu 11 ▸ Variante C ▸ vender CB 500F
+  R$ 42.990,00 × 14% = R$ 6.018,60</pre>
           <div class="card-grid">
-            <article class="card destaque animate delay-3"><div class="card-label">Acrescentado</div><p><b>PorFaixaDePreco</b> e dois testes: fronteiras 20.000,00 / 20.000,01 e uso pela Loja.</p></article>
+            <article class="card destaque animate delay-3"><div class="card-label">Acrescentado</div><p><b>PorFaixaDePreco</b> e dois testes: fronteiras 20.000,00 / 20.000,01 e uso pela Loja numa venda.</p></article>
             <article class="card animate delay-4"><div class="card-label">Modificado</div><p>Uma linha em <b>CatalogoPoliticas</b>, para a opção aparecer no menu 11.</p></article>
             <article class="card animate delay-5"><div class="card-label">Reutilizado</div><p><b>calcular()</b>, Loja, DocumentoFiscal, persistência e tela, sem nenhuma mudança.</p></article>
           </div>
@@ -686,70 +885,123 @@
       </div>
     </section>
 
-    <!-- 09 · Testes -->
+    <!-- 16 · Testes (Kayk) -->
     <section class="slide stats-slide">
       <div class="slide-inner">
         <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
-        <div class="slide-counter">09 / 11</div>
+        <div class="slide-counter">16 / 20</div>
         <div class="section-heading">
-          <div class="eyebrow animate delay-1">Testes automatizados · JUnit 5 + Maven</div>
+          <div class="eyebrow animate delay-1">Testes automatizados · JUnit 5 + Maven Wrapper</div>
           <h2 class="animate delay-2"><span class="mono">./mvnw test</span> roda <span class="accent-text">tudo</span> com um comando</h2>
         </div>
         <div class="stats-grid">
-          <div class="stat-card destaque animate delay-1"><div class="stat-value">65</div><div class="stat-label">execuções aprovadas</div><p>38 métodos; os parametrizados cobrem partições diferentes.</p></div>
+          <div class="stat-card destaque animate delay-1"><div class="stat-value">65</div><div class="stat-label">execuções, 0 falhas</div><p>38 métodos em 5 classes; os parametrizados cobrem partições diferentes.</p></div>
           <div class="stat-card animate delay-2"><div class="stat-value">10</div><div class="stat-label">regras cobertas</div><p>RN01 a RN10, cada uma com caminho válido e violação.</p></div>
-          <div class="stat-card animate delay-3"><div class="stat-value">5</div><div class="stat-label">fronteiras</div><p>Cilindrada 160/161, preço 20.000,01, justificativa 14/15, prazo 24h/24h+1min, 3ª tentativa.</p></div>
-          <div class="stat-card animate delay-4"><div class="stat-value">2/2</div><div class="stat-label">defeitos detectados</div><p>Fronteira da justificativa e desfazer da transação.</p></div>
+          <div class="stat-card animate delay-3"><div class="stat-value">6</div><div class="stat-label">fronteiras</div><p>Cilindrada 160/161 e 500/501, preço 20.000,00/20.000,01, justificativa 14/15, prazo 24 h/24 h+1 min, chassi 16/17/18, 3ª tentativa.</p></div>
+          <div class="stat-card animate delay-4"><div class="stat-value">1 s</div><div class="stat-label">reproduzível</div><p>Banco em memória e relógio fixo. Autorização negada e transição proibida testadas.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- 10 · Defeitos e melhoria -->
+    <!-- 17 · Defeitos intencionais (Kayk) -->
     <section class="slide grid-slide">
       <div class="slide-inner">
         <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
-        <div class="slide-counter">10 / 11</div>
+        <div class="slide-counter">17 / 20</div>
         <div class="section-heading">
-          <div class="eyebrow animate delay-1">Validação e revisão crítica</div>
-          <h2 class="animate delay-2" style="max-width:none">Os testes pegam o erro; a revisão tirou um bug do caminho</h2>
+          <div class="eyebrow animate delay-1">Capacidade de detectar defeitos · numa cópia local</div>
+          <h2 class="animate delay-2" style="max-width:none">Colocamos dois erros de propósito: os testes pegaram os dois</h2>
         </div>
         <div class="org">
-          <pre class="arvore animate delay-2"><span class="d">Defeito 1 · DocumentoFiscal (RN08)</span>
+          <pre class="arvore animate delay-2"><span class="d">Defeito 1 · DocumentoFiscal.validarCancelamento() (RN08)</span>
   length() &lt;  15   correto
   length() &lt;= 15   rn08FronteiraDaJustificativa FALHA
+                   (15 caracteres passou a ser recusado)
 
-<span class="d">Defeito 2 · Banco.executar()</span>
+<span class="d">Defeito 2 · Banco.executar() (tudo ou nada)</span>
   catch { carregar(); throw }   correto
   catch { throw }               falhaNaGravacaoDesfazTudo FALHA
-
-<span class="d">Melhoria · número do documento</span>
-  antes:  private static int proximoNumero = 1;
-  depois: maior número gravado + 1</pre>
+                                (moto ficou Reservada após o erro)</pre>
           <div class="card-grid">
-            <article class="card animate delay-3"><div class="card-label">Por que era um bug</div><p>Com persistência, ao reiniciar o contador estático voltaria a 1 e repetiria números. E vazava entre testes.</p></article>
-            <article class="card destaque animate delay-4"><div class="card-label">Prova</div><p><b>dadosSobrevivemAoReinicio</b> reabre o arquivo e confere que a próxima venda é a V-0003.</p></article>
-            <article class="card animate delay-5"><div class="card-label">Mesma revisão</div><p>Perfil saiu do domínio para o serviço; <b>double</b> virou <b>Dinheiro</b>; estados viraram enum.</p></article>
+            <article class="card animate delay-3"><div class="card-label">Como fizemos</div><p>Alteração pequena e intencional, rodar o teste, ver falhar.</p></article>
+            <article class="card destaque animate delay-4"><div class="card-label">Resultado</div><p>Restauramos o código: <b>65 de 65</b> voltaram a passar. A versão entregue tem as regras corretas.</p></article>
+            <article class="card animate delay-5"><div class="card-label">Registro</div><p>Trecho, teste e saída no relatório de validação (seção 4).</p></article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 11 · Encerramento -->
+    <!-- 18 · Melhoria (Ednaldo) -->
+    <section class="slide grid-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">18 / 20</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Revisão crítica · melhoria concreta</div>
+          <h2 class="animate delay-2" style="max-width:none">Número e contagem derivados dos dados gravados</h2>
+        </div>
+        <div class="org">
+          <pre class="arvore animate delay-2"><span class="d">Antes</span>
+  // DocumentoFiscal
+  private static int proximoNumero = 1;
+  // Loja
+  private int motosDisponiveis;  motosDisponiveis--;
+
+<span class="d">Depois</span>
+  // Loja
+  int proximoNumero() {
+    return maior número gravado + 1;
+  }
+  int contarMotosDisponiveis() {
+    return listarMotosDisponiveis().size();
+  }</pre>
+          <div class="card-grid">
+            <article class="card animate delay-3"><div class="card-label">Problema</div><p>Ao reiniciar, o contador estático voltava a 1 e repetia números; vazava entre testes; a contagem divergia do estoque.</p></article>
+            <article class="card destaque animate delay-4"><div class="card-label">Prova</div><p><b>dadosSobrevivemAoReinicio</b> reabre o arquivo: a próxima venda é a <b>V-0003</b>, não a V-0001.</p></article>
+            <article class="card animate delay-5"><div class="card-label">Mesma revisão</div><p>Permissão saiu do domínio para o serviço; <b>double</b> virou <b>Dinheiro</b>; estados viraram enum.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 19 · Uso de IA (Abraão) -->
+    <section class="slide grid-slide">
+      <div class="slide-inner">
+        <div class="slide-brand"><svg aria-hidden="true"><use href="#logo"/></svg>Emite<em>Já</em></div>
+        <div class="slide-counter">19 / 20</div>
+        <div class="section-heading">
+          <div class="eyebrow animate delay-1">Uso de inteligência artificial · docs/uso-de-ia.md</div>
+          <h2 class="animate delay-2">Claude Code apoiou; nada entrou sem rodar os testes</h2>
+        </div>
+        <div class="card-grid">
+          <article class="card animate delay-1"><div class="card-label">Interação 1</div><h3>Notificador</h3><p>Classe abstrata ou interface? Ficou interface: é só contrato.</p></article>
+          <article class="card animate delay-2"><div class="card-label">Interação 2</div><h3>Tudo ou nada sem banco</h3><p>Arquivo temporário + move atômico; conferido com o teste de falha na gravação.</p></article>
+          <article class="card destaque animate delay-3"><div class="card-label">Interação 3</div><h3>Erro encontrado</h3><p>O contador estático do número do documento, que virou a melhoria.</p></article>
+        </div>
+        <div class="nota-camadas animate delay-4">
+          <span><b>Revisado:</b> sugestões confrontadas com requisitos e arquitetura</span>
+          <span><b>Recusado:</b> o que punha regra na tela</span>
+          <span><b>Responsabilidade:</b> do grupo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 20 · Encerramento (Abraão) -->
     <section class="slide closing-slide">
       <div class="slide-inner">
-        <div class="slide-counter">11 / 11</div>
+        <div class="slide-counter">20 / 20</div>
         <div class="closing-content">
           <div class="hero-logo animate delay-1">
             <svg role="img" aria-label="Logo do EmiteJá"><use href="#logo"/></svg>
             <span class="marca">Emite<em>Já</em></span>
           </div>
-          <h2 class="animate delay-2">Uso de IA <span class="accent-text">declarado e verificado</span></h2>
-          <p class="subtitle animate delay-3">Claude Code apoiou a refatoração, os testes e os documentos. Três interações registradas em docs/uso-de-ia.md: Notificador como interface, persistência tudo ou nada e o contador estático. Nada entrou sem rodar os testes.</p>
+          <h2 class="animate delay-2">Uma venda, <span class="accent-text">um documento</span>, nunca dois</h2>
+          <p class="subtitle animate delay-3">Estados de processamento, contrato de integração com sucesso e falha, política didática variável, persistência que sobrevive ao reinício e testes que pegam erro. Código, diagramas e testes no repositório.</p>
           <div class="cta-row animate delay-4">
             <a href="https://github.com/Abraaog/AutomacaoNotaFiscal" class="btn btn-primary" target="_blank" rel="noopener">Repositório no GitHub</a>
           </div>
           <div class="hero-meta animate delay-5">
-            <div><span>Equipe · Grupo 04</span><b>Abraão Gomes · Ednaldo Guilherme · Kayk Thierry</b></div>
+            <div><span>Grupo 04</span><b>Kayk Thierry · Ednaldo Guilherme · Abraão Gomes</b></div>
             <div><span>Obrigado</span><b>Perguntas?</b></div>
           </div>
         </div>
